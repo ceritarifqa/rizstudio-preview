@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RizStudio: pratinjau homepage</title>
+<link rel="icon" href="assets/ikon-situs.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Ysabeau:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3C53; --amber:#FFA715; --putih:#FFFFFF;
+  --navy-90:#325064; --navy-70:#4C6678; --navy-15:#DCE3E8; --navy-6:#EFF2F5;
+  --amber-20:#FFEDD0; --amber-60:#FFC55F;
+  --judul:"Ysabeau","Gill Sans","Trebuchet MS",sans-serif;
+  --isi:"Plus Jakarta Sans","Segoe UI",sans-serif;
+  --r-panel:44px; --r-gambar:26px; --celah:20px; --dalam:72px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--navy-6);color:var(--navy);font:400 17px/1.65 var(--isi);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--judul);font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(42px,4.7vw,68px);line-height:1.03}
+h2{font-size:clamp(35px,3.7vw,54px);line-height:1.08}
+h3{font-size:28px;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px;border-radius:12px}
+.muat{max-width:1400px;margin:0 auto;padding:var(--celah)}
+.panel{border-radius:var(--r-panel);padding:var(--dalam);position:relative;overflow:hidden}
+.putih{background:var(--putih)} .navy{background:var(--navy);color:var(--putih)}
+.krem{background:var(--amber-20)} .amber{background:var(--amber)}
+main,.pasang{display:grid;gap:var(--celah)}
+main>*,.pasang>*{min-width:0}
+.redup{color:var(--navy-70)}
+.kecil{font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;text-align:center;transition:background-color .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{border-radius:999px}
+.b-amber{background:var(--amber);color:var(--navy)} .b-amber:hover{background:var(--amber-60)}
+.b-navy{background:var(--navy);color:var(--putih)} .b-navy:hover{background:var(--navy-90)}
+.b-garis{box-shadow:inset 0 0 0 1.5px currentColor} .b-garis:hover{background:var(--navy-15);color:var(--navy)}
+.tombol{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Navigasi */
+.nav{position:sticky;top:16px;z-index:10;margin:20px 28px -98px;height:78px;background:var(--putih);border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 12px 0 32px;box-shadow:0 10px 30px rgb(27 60 83/.14)}
+.nav img{width:168px}
+.nav nav{display:flex;gap:4px}
+.nav nav a{padding:10px 15px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.nav nav a:hover{background:var(--navy-6)}
+.nav details{display:none}
+
+/* Hero */
+.hero{min-height:min(790px,calc(100vh - 40px));padding:150px 0 0 var(--dalam);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hero-teks{position:relative;padding-bottom:72px}
+.hero-teks p{margin:26px 0 36px;color:var(--navy-15);max-width:46ch;font-size:18px}
+.pita{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;max-width:none}
+.hero .pita path{stroke-dasharray:1;animation:alir 1.3s cubic-bezier(.3,.7,.2,1) both}
+@keyframes alir{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hero figure{position:relative;align-self:end;margin-right:56px}
+.hero figure img{border-radius:var(--r-gambar) var(--r-gambar) 0 0;width:100%;aspect-ratio:1/.72;object-fit:cover;object-position:top;box-shadow:0 -6px 50px rgb(10 28 41/.32)}
+
+/* Sekolah */
+.sekolah{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;padding-bottom:0}
+.sekolah>div{padding-bottom:var(--dalam)}
+.sekolah p{margin-top:22px;max-width:56ch}
+.harga{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px;margin-top:48px}
+.harga strong{display:block;font:600 clamp(48px,5vw,72px)/1 var(--judul);font-feature-settings:"lnum";letter-spacing:-.02em;margin-top:4px}
+.sekolah .kecil{margin-top:24px}
+.sekolah figure{align-self:end;justify-self:center;width:min(100%,330px)}
+.sekolah figure img{width:100%;aspect-ratio:1/1.45;object-fit:cover;object-position:top;border-radius:34px 34px 0 0;box-shadow:0 0 50px rgb(27 60 83/.16)}
+
+/* Proyek */
+.kepala{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;padding:88px 28px 24px}
+.kepala h2{max-width:15ch}
+.kartu{padding:18px;display:flex;flex-direction:column}
+.kartu img{width:100%;border-radius:var(--r-gambar);object-fit:cover;object-position:top}
+.kartu .isi{padding:28px 22px 22px}
+.jenis{color:var(--navy-70);font-size:15px;font-weight:500;margin:4px 0 12px}
+.utama{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end}
+.utama img{aspect-ratio:1.62}
+.utama h3{font-size:38px}
+.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.duo img{height:380px}
+.tanda{position:absolute;top:34px;right:34px;background:var(--putih);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.duo .honey img{object-position:left top}
+
+/* Layanan */
+.layanan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:72px}
+.layanan ul{list-style:none;padding:0}
+.layanan li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--navy-15)}
+.layanan li:first-child{border:0;padding-top:0}.layanan li:last-child{padding-bottom:0}
+.ikon{width:56px;height:56px;border-radius:50%;background:var(--amber-20);display:grid;place-items:center}
+.ikon svg{width:25px;height:25px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.layanan li p{margin-top:6px;color:var(--navy-70)}
+
+/* Mengapa */
+.mengapa{padding:104px 28px 96px;display:grid;gap:56px}
+.mengapa h2{max-width:17ch;font-size:clamp(38px,4.8vw,70px)}
+.mengapa dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.mengapa dt{font:600 23px/1.25 var(--judul);margin-bottom:8px}
+.mengapa dd{margin:0;color:var(--navy-70);font-size:16px}
+
+/* Alur */
+.alur ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.jalur{position:relative;margin-top:36px}
+.alur .garis{position:absolute;left:0;top:0;width:100%;height:130px;max-width:none}
+.alur li{position:relative;padding-top:150px}
+.alur li p{font-size:15.5px;color:var(--navy-70);margin-top:8px}
+.alur h3{font-size:23px}
+.no{position:absolute;left:0;width:54px;height:54px;border-radius:50%;background:var(--navy);color:var(--putih);display:grid;place-items:center;font:600 23px/1 var(--judul);font-feature-settings:"lnum";box-shadow:0 0 0 8px var(--putih)}
+.alur li:nth-child(odd) .no{top:70px}.alur li:nth-child(even) .no{top:8px}
+
+/* Perawatan dan FAQ */
+.bawah{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.rawat{display:flex;flex-direction:column;align-items:flex-start;padding:60px}
+.rawat p{margin-top:20px;color:var(--navy-15)}
+.rawat .btn{margin-top:auto}
+.rawat p+.btn{margin-top:40px}
+.faq{padding:60px}
+.faq h2{margin-bottom:20px}
+.faq details{border-top:1px solid var(--navy-15)}
+.faq details:first-of-type{border:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 0;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(var(--navy),var(--navy)) center/13px 1.8px no-repeat,linear-gradient(var(--navy),var(--navy)) center/1.8px 13px no-repeat,var(--navy-6)}
+.faq details[open] summary::after{background:linear-gradient(var(--navy),var(--navy)) center/13px 1.8px no-repeat,var(--amber-20)}
+.faq details p{padding:0 54px 22px 0;color:var(--navy-70)}
+
+/* Penutup */
+.tutup{padding:104px var(--dalam)}
+.tutup>div{position:relative;max-width:720px}
+.tutup p{margin:22px 0 36px;max-width:54ch}
+footer{margin-top:var(--celah)}
+.kaki{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;gap:48px;padding-block:60px 44px}
+.kaki img{width:210px;margin-bottom:20px}
+.kaki p{color:var(--navy-15);max-width:40ch}
+.kaki ul{list-style:none;padding:0;display:grid;gap:4px}
+.kaki li a{display:inline-block;padding:6px 0;text-decoration:none}.kaki li a:hover{text-decoration:underline;text-underline-offset:5px}
+.kaki .hak{grid-column:1/-1;font-size:14px;padding-top:26px;border-top:1px solid var(--navy-90);max-width:none}
+
+@media(max-width:1100px){
+  :root{--dalam:48px;--r-panel:36px}
+  .nav nav,.nav>.btn{display:none}.nav details{display:block}
+  .nav summary{list-style:none;cursor:pointer;min-height:54px;padding:0 26px;border-radius:999px;background:var(--navy);color:var(--putih);display:flex;align-items:center;font-weight:600}
+  .nav summary::-webkit-details-marker{display:none}
+  .nav .laci{position:absolute;right:0;top:90px;width:min(100%,340px);background:var(--putih);border-radius:32px;padding:20px;display:grid;gap:2px;box-shadow:0 18px 50px rgb(27 60 83/.24)}
+  .laci a:not(.btn){padding:12px 18px;text-decoration:none;font-weight:500;border-radius:999px}.laci a:not(.btn):hover{background:var(--navy-6)}
+  .laci .btn{margin-top:10px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:160px var(--dalam) 0;gap:0;min-height:0}
+  .hero .pita{top:auto;bottom:0;height:66vw}
+  .hero-teks{max-width:640px;padding-bottom:56px}.hero figure{margin:0}
+  .sekolah{gap:36px}
+  .utama,.layanan,.bawah{grid-template-columns:minmax(0,1fr)}.layanan{gap:44px}
+  .mengapa dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alur ol{grid-template-columns:minmax(0,1fr);gap:0}
+  .alur .garis{display:none}
+  .alur li{padding:0 0 34px 82px}.alur li:last-child{padding-bottom:0}
+  .alur li:not(:last-child)::before{content:"";position:absolute;left:25px;top:27px;bottom:-27px;width:4px;background:var(--amber)}
+  .alur li:nth-child(n) .no{top:0}
+}
+@media(max-width:700px){
+  :root{--dalam:26px;--r-panel:32px;--r-gambar:20px;--celah:12px}
+  body{font-size:16px}
+  .nav{margin:10px 10px -76px;height:66px;top:10px;padding:0 7px 0 22px}.nav img{width:138px}.nav summary{min-height:52px;padding:0 22px}.nav .laci{top:76px}
+  .hero .pita{height:80vw}
+  .hero{padding-top:116px}.hero-teks p{font-size:16px;margin:20px 0 28px}
+  .hero .btn,.harga .btn,.rawat .btn,.tutup .btn{width:100%}
+  .hero figure{margin-right:calc(var(--dalam)*-1)}.hero figure img{border-radius:20px 0 0 0;aspect-ratio:1/.8;object-position:left top}
+  .panel:not(.kartu){padding-top:44px}.hero.panel{padding-top:116px}
+  .sekolah,.duo,.kaki{grid-template-columns:minmax(0,1fr)}.sekolah>div{padding-bottom:0}
+  .harga{margin-top:32px}.sekolah figure{width:82%}.sekolah figure img{aspect-ratio:1/1.15;border-radius:26px 26px 0 0}
+  .kepala{padding:64px 14px 12px}
+  .kartu{padding:12px}.kartu .isi{padding:22px 14px 16px}.utama h3{font-size:32px}.duo img{height:290px}.tanda{top:24px;right:24px}
+  .layanan li{gap:16px}
+  .mengapa{padding:72px 14px 64px;gap:36px}.mengapa dl{grid-template-columns:minmax(0,1fr);gap:26px}
+  .rawat,.faq{padding:44px 26px}.faq details p{padding-right:0}
+  .tutup{padding:60px 26px}.kaki{gap:28px;padding-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="muat">
+
+<header class="nav">
+  <a href="#beranda"><img src="assets/logo-rizstudio.png" alt="RizStudio"></a>
+  <nav aria-label="Menu utama"><a href="#portfolio">Portfolio</a><a href="#layanan">Layanan</a><a href="#sekolah">Website Sekolah</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn b-amber" href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">Diskusikan Proyek</a>
+  <details><summary>Menu</summary><div class="laci"><a href="#portfolio">Portfolio</a><a href="#layanan">Layanan</a><a href="#sekolah">Website Sekolah</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a><a class="btn b-amber" href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">Diskusikan Proyek</a></div></details>
+</header>
+
+<main>
+<section class="panel navy hero" id="beranda">
+  <svg class="pita" viewBox="0 0 1360 790" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path pathLength="1" d="M1440 130C1230 40 960 90 930 270C900 450 1300 430 1270 610C1240 780 960 740 700 900" fill="none" stroke="#FFA715" stroke-width="104"/></svg>
+  <div class="hero-teks">
+    <h1>Website dan solusi digital untuk membantu bisnis bekerja lebih baik.</h1>
+    <p>Kami membantu bisnis dan organisasi membangun website, aplikasi web, chatbot, dan otomasi yang sesuai dengan kebutuhan nyata.</p>
+    <div class="tombol"><a class="btn b-amber" href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">Diskusikan Proyek</a><a class="btn b-garis" href="#portfolio">Lihat Portfolio</a></div>
+  </div>
+  <figure><img src="assets/raushan-fikr-beranda-desktop.webp" alt="Tampilan beranda website sekolah KB-RA Raushan Fikr buatan RizStudio"></figure>
+</section>
+
+<section class="panel krem sekolah" id="sekolah">
+  <div>
+    <h2>Bantu orang tua mendapatkan informasi dan mendaftar dengan lebih mudah.</h2>
+    <p>Informasi program, jenjang, persyaratan, dan cara pendaftaran sekolah dapat disajikan dalam satu halaman yang mudah dibuka melalui HP, lengkap dengan tombol WhatsApp ke admin sekolah.</p>
+    <div class="harga"><div>Landing page PPDB mulai dari<strong>Rp1.500.000</strong></div><a class="btn b-navy" href="#sekolah">Lihat Layanan Website Sekolah</a></div>
+    <p class="kecil">Domain dan hosting tidak termasuk, kecuali disebutkan dalam penawaran.</p>
+  </div>
+  <figure><img src="assets/raushan-fikr-ppdb-hp.webp" alt="Halaman PPDB Raushan Fikr di layar HP" loading="lazy"></figure>
+</section>
+
+<section id="portfolio">
+  <div class="kepala"><h2>Beberapa proyek yang pernah kami kerjakan</h2><a class="btn b-garis" href="#portfolio">Lihat Semua Portfolio</a></div>
+  <div class="pasang">
+    <article class="panel putih kartu utama">
+      <img src="assets/raushan-fikr-ppdb-desktop.webp" alt="Halaman PPDB website Raushan Fikr" loading="lazy">
+      <div class="isi"><h3>Raushan Fikr</h3><p class="jenis">Website sekolah dan PPDB</p><p>Website sekolah dengan informasi jenjang pendidikan dan halaman pendaftaran yang mengarahkan orang tua ke WhatsApp admin.</p></div>
+    </article>
+    <div class="pasang duo">
+      <article class="panel putih kartu honey">
+        <img src="assets/honey-blush-beranda-desktop.webp" alt="Beranda website Honey Blush Beauty" loading="lazy">
+        <div class="isi"><h3>Honey Blush Beauty</h3><p class="jenis">Website bisnis kecantikan</p><p>Website klinik kecantikan di Gold Coast dengan layanan treatment, informasi harga dan durasi, serta jalur booking.</p></div>
+      </article>
+      <article class="panel putih kartu">
+        <img src="assets/sks-chat-diteruskan-hp.webp" alt="Simulasi percakapan WhatsApp dengan Chatbot SKS" loading="lazy"><span class="tanda">Simulasi</span>
+        <div class="isi"><h3>Chatbot SKS</h3><p class="jenis">Asisten WhatsApp (simulasi, data contoh)</p><p>Contoh chatbot untuk menjawab calon investor, mencatat prospek, dan meneruskan percakapan kepada tim.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="panel putih layanan" id="layanan">
+  <h2>Solusi digital sesuai kebutuhan bisnis</h2>
+  <ul>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><div><h3>Website</h3><p>Company profile, website bisnis, dan landing page yang jelas serta nyaman dibuka di HP maupun desktop.</p></div></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/><path d="M7 11v3a3 3 0 0 0 3 3h3"/></svg></span><div><h3>Aplikasi Web dan Otomasi</h3><p>Sistem untuk pekerjaan operasional seperti pencatatan data, administrasi pembayaran, dan pelaporan.</p></div></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><div><h3>Chatbot dan Integrasi</h3><p>Chatbot untuk menjawab pertanyaan berulang, mencatat prospek, atau meneruskan percakapan kepada tim.</p></div></li>
+    <li><span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></span><div><h3>Perawatan Website</h3><p>Pembaruan, backup, pemeriksaan dasar, dan perubahan ringan setelah website tayang, sesuai kesepakatan.</p></div></li>
+  </ul>
+</section>
+
+<section class="mengapa" id="tentang">
+  <h2>Solusi dimulai dari kebutuhan yang sebenarnya.</h2>
+  <dl>
+    <div><dt>Berangkat dari kebutuhan</dt><dd>Kami memahami tujuan dan proses kerja Anda sebelum menentukan fitur.</dd></div>
+    <div><dt>Cakupan pekerjaan jelas</dt><dd>Ruang lingkup, biaya, dan jadwal dibicarakan di awal.</dd></div>
+    <div><dt>Komunikasi langsung</dt><dd>Anda berdiskusi langsung dengan pihak yang mengerjakan proyek.</dd></div>
+    <div><dt>Mudah digunakan</dt><dd>Kami mengutamakan tampilan dan alur yang mudah dipahami di berbagai perangkat.</dd></div>
+  </dl>
+</section>
+
+<section class="panel putih alur">
+  <h2>Alur kerja</h2>
+  <div class="jalur"><svg class="garis" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path d="M22 97C120 97 125 35 226 35S330 97 430 97S535 35 634 35S740 97 838 97S950 60 1000 50" fill="none" stroke="#FFA715" stroke-width="4" vector-effect="non-scaling-stroke"/></svg><ol>
+    <li><span class="no">1</span><h3>Diskusi kebutuhan</h3><p>Ceritakan bisnis, kendala, dan tujuan yang ingin dicapai.</p></li>
+    <li><span class="no">2</span><h3>Analisis dan penawaran</h3><p>Kami menyusun solusi, cakupan, biaya, dan perkiraan jadwal.</p></li>
+    <li><span class="no">3</span><h3>Persiapan proyek</h3><p>Dimulai setelah DP, materi utama, dan akses diterima.</p></li>
+    <li><span class="no">4</span><h3>Pengerjaan dan review</h3><p>Kami membangun solusi, lalu Anda memeriksa hasilnya.</p></li>
+    <li><span class="no">5</span><h3>Peluncuran dan dukungan</h3><p>Setelah disetujui, website atau sistem dipublikasikan.</p></li>
+  </ol></div>
+</section>
+
+<div class="pasang bawah">
+  <section class="panel navy rawat">
+    <h2>Website tetap terawat setelah dipublikasikan.</h2>
+    <p>Kami menyediakan perawatan berkala yang dapat mencakup pembaruan, backup, pemeriksaan dasar, dan perubahan ringan.</p>
+    <p>Cakupan dan frekuensi pekerjaan disepakati sebelum layanan dimulai.</p>
+    <a class="btn b-amber" href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">Konsultasikan Perawatan Website</a>
+  </section>
+  <section class="panel putih faq">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <details name="faq" open><summary>Berapa biaya pembuatan website?</summary><p>Landing page PPDB sekolah tersedia mulai dari Rp1.500.000. Untuk website dan solusi lainnya, biaya ditentukan berdasarkan kebutuhan, fitur, dan cakupan pekerjaan.</p></details>
+    <details name="faq"><summary>Bagaimana ketentuan revisi?</summary><p>Setiap proyek mencakup dua putaran revisi desain dan konten sesuai ruang lingkup yang disepakati. Permintaan fitur baru atau perubahan di luar cakupan dapat dihitung sebagai pekerjaan tambahan.</p></details>
+    <details name="faq"><summary>Apakah domain dan hosting sudah termasuk?</summary><p>Tidak termasuk, kecuali disebutkan secara tertulis dalam penawaran. Kami menyarankan domain dan akun hosting dimiliki atas nama klien.</p></details>
+    <details name="faq"><summary>Siapa yang menyiapkan teks, foto, dan logo?</summary><p>Materi disediakan oleh klien. Jika membutuhkan bantuan penyusunan, hal tersebut dapat dibicarakan sebelum proyek dimulai.</p></details>
+    <details name="faq"><summary>Kapan pengerjaan dimulai?</summary><p>Setelah DP, materi utama, dan akses yang diperlukan sudah diterima.</p></details>
+    <details name="faq"><summary>Apakah website pasti muncul di halaman pertama Google?</summary><p>Tidak. Tidak ada jaminan posisi tertentu di hasil pencarian. Kami dapat menyiapkan SEO dasar sesuai cakupan proyek.</p></details>
+  </section>
+</div>
+
+<section class="panel amber tutup" id="kontak">
+  <svg class="pita" viewBox="0 0 1360 480" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M1420 40C1240 -10 1040 40 1050 170C1060 300 1300 260 1270 390C1250 480 1090 500 960 520" fill="none" stroke="#FFC55F" stroke-width="84"/></svg>
+  <div><h2>Ada kebutuhan digital yang ingin Anda wujudkan?</h2><p>Tidak harus sudah tahu semua fitur yang dibutuhkan. Ceritakan tujuan atau kendalanya, lalu kita diskusikan solusi yang paling sesuai.</p><a class="btn b-navy" href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">Diskusikan Proyek</a></div>
+</section>
+</main>
+
+<footer class="panel navy kaki">
+  <div><img src="assets/logo-rizstudio-putih.png" alt="RizStudio"><p>Website, aplikasi web, chatbot, dan otomasi untuk bisnis dan organisasi.</p></div>
+  <ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#sekolah">Website Sekolah</a></li></ul>
+  <ul><li><a href="#tentang">Tentang</a></li><li><a href="#kontak">Kontak</a></li><li><a href="https://wa.me/6281283773142?text=Halo%20RizStudio%2C%20saya%20ingin%20diskusi%20tentang%20kebutuhan%20website%2Fsolusi%20digital.">WhatsApp</a></li></ul>
+  <p class="hak">© 2026 RizStudio</p>
+</footer>
+</div>
+<script>document.querySelectorAll(".laci a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
+</body>
+</html>
